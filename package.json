@@ -1,0 +1,23 @@
+{
+  "devDependencies": {
+    "@commitlint/cli": "^18.0.0",
+    "@commitlint/config-conventional": "^18.0.0",
+    "commitlint-plugin-function-rules": "^1.7.1",
+    "husky": "^8.0.1",
+    "is-ci": "^3.0.1"
+  },
+  "scripts": {
+    "husky:install": "is-ci || npx husky install",
+    "prepare": "npm run husky:install"
+  },
+  "name": "common-project-template",
+  "description": "A project template for Another Caffeinated Day projects",
+  "version": "1.0.0",
+  "author": "Timothy Stone <gitlab@petmystone.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://gitlab.com/another15y/templates/common-project-template/-/issues"
+  },
+  "homepage": "https://gitlab.com/another15y/templates/common-project-template"
+}
+

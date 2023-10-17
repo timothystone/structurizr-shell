@@ -1,0 +1,16 @@
+include:
+  - project: 'to-be-continuous/semantic-release'
+    ref: '3.5'
+    file: '/templates/gitlab-ci-semrel.yml'
+
+stages:
+  - build
+  - test
+  - package-build
+  - package-test
+  - infra
+  - deploy
+  - acceptance
+  - publish
+  - infra-prod
+  - production
