@@ -4,7 +4,17 @@ module.exports = {
   'rules': {
     'scope-enum': [0],
     'function-rules/scope-enum': [1, 'always', (parsed) => {
-        const scopes = ['[A-Z]{2,5}-', 'checkstyle', 'config', 'gitlab', 'husky', 'maven', 'docker', 'helm'];
+        const scopes = [
+          'checkstyle', 
+          'config',
+          'deps',
+          'docker', 
+          'gitlab', 
+          'helm',
+          'husky', 
+          'maven',
+          'sonar'
+        ];
 
         if (!parsed.scope || scopes.some( (scope) => new RegExp('^' + scope).test(parsed.scope) )) {
           return [true];

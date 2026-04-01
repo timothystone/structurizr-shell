@@ -1,8 +1,7 @@
 include:
-  - project: 'to-be-continuous/semantic-release'
-    ref: '3.5'
-    file: '/templates/gitlab-ci-semrel.yml'
-
+  - component: $CI_SERVER_FQDN/to-be-continuous/semantic-release/gitlab-ci-semrel@4
+    inputs:
+      commit-spec: conventionalcommits
 stages:
   - build
   - test
