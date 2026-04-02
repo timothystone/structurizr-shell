@@ -11,7 +11,7 @@ for us to fix.
 
 ### Reporting Issues
 
-Issues should be opened on [GitLab](https://gitlab.com/another15y/templates/common-project-template/-/issues). Issues are automatically marked for triage and the following sprint.
+Issues should be opened on [GitLab](https://gitlab.com/another15y/structurizr-shell/-/issues). Issues are automatically marked for triage and the following sprint.
 
 ### Your First Code Contribution
 
@@ -60,11 +60,11 @@ other tool).
 ##### GitLab Merge Request
 
 To submit a GitLab Merge Request you'll need to fork the
-[repository](https://gitlab.com/another15y/templates/common-project-template), then clone your fork to do the work:
+[repository](https://gitlab.com/another15y/structurizr-shell), then clone your fork to do the work:
 
 
 ```shell
-$ git clone git@gitlab.com:another15y/templates/commonproject-template.git
+git clone git@gitlab.com:another15y/structurizr-shell
 ```
 
 Push your changes and submit a Merge Request via the GitLab UI.

@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+
+# The MIT License (MIT)
+# 
+# Copyright (c) 2022 Timothy Stone, et al.
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
+set -e
+
+fail() {
+    log_error "$*"
+    exit 1
+}
+
+log_error() {
+    echo -e $'[\e[1;91mERROR\e[0m]' "$*"
+}
+
+log_warn() {
+    echo -e $'[\e[1;93mWARN\e[0m]' "$*"
+}
+
+log_info() {
+    echo -e $'[\e[1;94mINFO\e[0m]' "$*"
+}
+
+log_help() {
+    echo -e "$*"
+}
+
+help() {
+    log_help Usage:
+    log_help "\tstructurizr.sh [-h | --help] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-w | --workspace <workspace_path>] [-f | --file <workspace_file>] [--logs] [--stop]"
+    log_help "\t-d, --dir <path> is mounted to the container at /usr/local/structurizr."
+    log_help "\t\tThis might be \$(pwd) or a directory external to the project."
+    log_help "\t\tThe [path] should have a workspace and .structurizr folder."
+    log_help "\t-w, --workspace <workspace_path>"
+    log_help "\t\tNo default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container."
+    log_help "\t-f, --file <workspace_file>"
+    log_help "\t\tDefaults to \"workspace\" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container."
+    log_help "\t\tProvides a different file defining the workspace, i.e., \${workspace_file}.dsl"
+    log_help "\t-p, --port <port> default is 8080. if in use, pick another available port."
+    log_help "\t-t, --tag <container-tag> default is \"latest\"."
+    log_help "\t-V, --version show the current version."
+    log_help "\t--logs shows the logs for last started Structurizr Lite container. See /tmp/structurizr_container_id."
+    log_help "\t--stops the last started Structurizr Lite container. See /tmp/structurizr_container_id."
+}
+
+version() {
+  local version="$1"
+  echo -e "structurizr.sh $version"
+  echo -e "© 2022-2025 Timothy Stone, et al."
+  echo -e "License MIT"
+}
+
+if [[ "$#" -lt 1 ]]; then
+    log_warn "Using the current working directory. Supply a path to mount otherwise, e.g., \$(pwd)"
+    log_warn "-h || --help for more information"
+fi
+
+run_structurizr() {
+    local version="1.0.0"
+    local show_logs=false
+    local stop_container=false
+    local container_id_file="/tmp/structurizr_container_id"
+    local workspace_file="workspace"
+    local workspace_path
+    while [[ "$1" =~ ^- && ! "$1" == "--" ]]; do
+        case $1 in 
+            -V | --version )
+                version $version
+                exit 0
+                ;;
+            -h | --help )
+                help
+                exit 0
+                ;;
+            -d | --dir )
+                shift
+                path="$1"
+                ;;
+            -p | --port)
+                shift
+                port="$1"
+                ;;
+            -t | --tag )
+                shift
+                tag="$1"
+                ;;
+            -w | --workspace )
+                shift
+                workspace_path="$1"
+                ;;
+            -f | --file )
+                shift
+                workspace_file="$1"
+                ;;
+            -l | --logs )
+                show_logs=true
+                ;;
+            -s | --stop )
+                stop_container=true
+                ;;
+        esac
+        shift
+    done
+
+    if [[ "$1" == '--' ]]; then
+        shift;
+    fi
+
+    if [[ "$stop_container" == true ]]; then
+        if [[ -f "$container_id_file" ]]; then
+            container_id=$(cat "$container_id_file")
+            log_info "Stopping Structurizr Lite container $container_id"
+            docker stop "$container_id" && rm -f "$container_id_file"
+        else
+            log_warn "No running container found. Start a container first."
+        fi
+        exit 0
+    fi
+
+    if command -v docker > /dev/null
+    then
+        if [[ "$show_logs" == true ]]; then
+            if [[ -f "$container_id_file" ]]; then
+                container_id=$(cat "$container_id_file")
+                log_info "Showing logs for container: $container_id"
+                docker logs -f "$container_id"
+            else
+                fail "No running Structurizr Lite container found. Start a container first."
+            fi
+        else
+            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr ${workspace_path:+--env STRUCTURIZR_WORKSPACE_PATH=$workspace_path} --env STRUCTURIZR_WORKSPACE_FILENAME="${workspace_file}" --publish ${port:-8080}:8080 --detach ${workspace_path//\//-}} docker.io/structurizr/lite:${tag:-latest})
+            echo "$container_id" > "$container_id_file"
+            log_info "Structurizr Lite container started with ID: $container_id"
+        fi
+    else
+        fail "Could not find Docker. Is it installed?"
+    fi
+}
+
+run_structurizr "$@"

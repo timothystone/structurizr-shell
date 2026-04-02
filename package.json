@@ -10,13 +10,14 @@
     "husky:install": "is-ci || husky",
     "prepare": "npm run husky:install"
   },
-  "name": "common-project-template",
-  "description": "A project template for Another Caffeinated Day projects",
+  "name": "structurizr-shell",
+  "description": "A launch script for running Structurizr from Docker.",
   "version": "1.0.0",
   "author": "Timothy Stone <gitlab@petmystone.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://gitlab.com/another15y/templates/common-project-template/-/issues"
+    "url": "https://gitlab.com/another15y/structurizr-shell/-/issues"
   },
-  "homepage": "https://gitlab.com/another15y/templates/common-project-template"
+  "homepage": "https://gitlab.com/another15y/structurizr-shell"
 }
+
