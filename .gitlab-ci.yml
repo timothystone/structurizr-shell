@@ -2,6 +2,10 @@ include:
   - component: $CI_SERVER_FQDN/to-be-continuous/semantic-release/gitlab-ci-semrel@4
     inputs:
       commit-spec: conventionalcommits
+include:
+  - component: $CI_SERVER_FQDN/to-be-continuous/bash/gitlab-ci-bash@3
+    inputs:
+      bats-enabled: false
 stages:
   - build
   - test
