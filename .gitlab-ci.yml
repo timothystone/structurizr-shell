@@ -4,7 +4,6 @@ include:
       commit-spec: conventionalcommits
       changelog-enabled: true
       info-on: prod
-include:
   - component: $CI_SERVER_FQDN/to-be-continuous/bash/gitlab-ci-bash@3
     inputs:
       bats-enabled: false
