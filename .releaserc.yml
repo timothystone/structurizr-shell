@@ -14,8 +14,14 @@ plugins:
   - - '@semantic-release/exec'
     - prepareCmd: ./prepare.sh "${lastRelease.version}" "${nextRelease.version}" "${nextRelease.type}"
       successCmd: ./success.sh "${nextRelease.version}"
-  - '@semantic-release/git'
+  - - '@semantic-release/git'
+    - assets:
+      - '*.md'
+      - 'structurizr'
+      - 'package.json'
+      - 'package-lock.json'
 branches:
-  - 'master'
   - 'main'
+  - 'master'
+  - '1.x.x'
 tagFormat: '${version}'

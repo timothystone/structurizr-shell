@@ -3,10 +3,12 @@ include:
     inputs:
       commit-spec: conventionalcommits
       changelog-enabled: true
-      info-on: prod
+      info-on: branches-ref
+      branches-ref: /^(1.x.x|master|main)$/  
   - component: $CI_SERVER_FQDN/to-be-continuous/bash/gitlab-ci-bash@3
     inputs:
       bats-enabled: false
+
 stages:
   - build
   - test
