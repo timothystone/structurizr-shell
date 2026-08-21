@@ -19,6 +19,18 @@ if [[ "$#" -le 2 ]]; then
   exit 1
 fi
 
-log_info "Customize this script, prepare.sh, for more functionality, i.e., update the version in a README."
-exit 0
+curVer=$1
+nextVer=$2
+relType=$3
+
+if [[ "$curVer" ]]; then
+  log_info "Bump version from \\e[33;1m${curVer}\\e[0m to \\e[33;1m${nextVer}\\e[0m (release type: $relType)..."
+
+  # replace in README
+  sed -e "s/version=\"$curVer\"/version=\"$nextVer\"/" structurizr > structurizr.next 
+  mv -f structurizr.next structurizr
+
+else
+  log_info "Bump version to \\e[33;1m${nextVer}\\e[0m (release type: $relType): this is the first release (skip)..."
+fi
 
