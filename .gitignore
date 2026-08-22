@@ -402,3 +402,4 @@ dist
 
 # End of https://www.toptal.com/developers/gitignore/api/node,java,maven,netbeans,eclipse,intellij+all,visualstudiocode,macos
 
+**/.structurizr

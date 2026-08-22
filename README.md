@@ -17,12 +17,22 @@ C4 diagrams are Spec Driven Development friendly.
 ```shell
 cp structurizr to/location/on/executable/path # echo $PATH, pick a favorite
 cd directory/with/workspaces
-structurizr              # creates new workspace ready for editing
+structurizr -w c4/foo # creates new workspace at c4/foo/workspace.dsl ready for editing
 # OR
-structurizr -w workspace # to open an existing workspace
+structurizr -w c4/bar # open an existing workspace, c4/bar/workspace.dsl, for editing
+# OR
+structurizr -w c4/bar -f baz # creates or opens a workspace, c4/bar/baz.dsl, for editing
 ```
 
 Navigate to `localhost:8080`
+
+>>> [!note] `.structurizr` metadata
+This folder is safe to add to your Git exclusions (`.gitignore`) file.
+
+It is a set of metadata with a high-churn rate that will result in unnecessary `chore` commits or noise in any changeset when not excluded.
+
+`echo '**/.structurizr' >> .gitignore` should do it.
+>>>
 
 ## Version note
 
@@ -36,19 +46,20 @@ ACD recommends upgrading to vNext. All the same support for diagramming, but wit
 
 ```shell
 Usage:
-	structurizr [-h | --help] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-w | --workspace <workspace_path>] [-f | --file <workspace_file>] [--logs] [--stop] [-V]
+	structurizr <-w | --workspace WORKSPACE_PATH> [-f | --file <workspace_file>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [--logs] [--stop] [-V] [-h | --help]
+	-w, --workspace <workspace_path>
+		REQUIRED. No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl
+	-f, --file <workspace_file>
+		Defaults to "workspace" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container.
+	-t, --tag <container-tag> default is "2025.11.08".
 	-d, --dir <path> is mounted to the container at /usr/local/structurizr.
 		This might be $(pwd) or a directory external to the project.
 		The [path] should have a workspace and .structurizr folder.
-	-w, --workspace <workspace_path>
-		No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container.
-	-f, --file <workspace_file>
-		Defaults to "workspace" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container.
 		Provides a different file defining the workspace, i.e., ${workspace_file}.dsl
 	-p, --port <port> default is 8080. if in use, pick another available port.
-	-t, --tag <container-tag> default is "2025.11.08".
-	-V, --version show the current version.
 	--logs shows the logs for last started Structurizr Lite container. See /tmp/structurizr_container_id.
 	--stops the last started Structurizr Lite container. See /tmp/structurizr_container_id.
+	-V, --version show the current version.
+	-h, --help this message
 ```
 
