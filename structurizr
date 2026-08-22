@@ -47,20 +47,21 @@ log_help() {
 
 help() {
     log_help Usage:
-    log_help "\tstructurizr.sh [-h | --help] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-w | --workspace <workspace_path>] [-f | --file <workspace_file>] [--logs] [--stop] [-V]"
+    log_help "\tstructurizr <-w | --workspace WORKSPACE_PATH> [-f | --file <workspace_file>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [--logs] [--stop] [-V] [-h | --help]"
+    log_help "\t-w, --workspace <workspace_path>"
+    log_help "\t\tREQUIRED. No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl"
+    log_help "\t-f, --file <workspace_file>"
+    log_help "\t\tDefaults to \"workspace\" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container."
+    log_help "\t-t, --tag <container-tag> default is \"2025.11.08\"."
     log_help "\t-d, --dir <path> is mounted to the container at /usr/local/structurizr."
     log_help "\t\tThis might be \$(pwd) or a directory external to the project."
     log_help "\t\tThe [path] should have a workspace and .structurizr folder."
-    log_help "\t-w, --workspace <workspace_path>"
-    log_help "\t\tNo default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container."
-    log_help "\t-f, --file <workspace_file>"
-    log_help "\t\tDefaults to \"workspace\" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container."
     log_help "\t\tProvides a different file defining the workspace, i.e., \${workspace_file}.dsl"
     log_help "\t-p, --port <port> default is 8080. if in use, pick another available port."
-    log_help "\t-t, --tag <container-tag> default is \"2025.11.08\"."
-    log_help "\t-V, --version show the current version."
     log_help "\t--logs shows the logs for last started Structurizr Lite container. See /tmp/structurizr_container_id."
     log_help "\t--stops the last started Structurizr Lite container. See /tmp/structurizr_container_id."
+    log_help "\t-V, --version show the current version."
+    log_help "\t-h, --help this message"
 }
 
 version() {
@@ -71,8 +72,8 @@ version() {
 }
 
 if [[ "$#" -lt 1 ]]; then
+    log_info "-h | --help for more information"
     log_warn "Using the current working directory. Supply a path to mount otherwise, e.g., \$(pwd)"
-    log_warn "-h || --help for more information"
 fi
 
 run_structurizr() {
@@ -129,7 +130,7 @@ run_structurizr() {
     if [[ "$stop_container" == true ]]; then
         if [[ -f "$container_id_file" ]]; then
             container_id=$(cat "$container_id_file")
-            log_info "Stopping Structurizr Lite container $container_id"
+            log_info "Stopping Structurizr Lite container ${container_id::8}"
             docker stop "$container_id" && rm -f "$container_id_file"
         else
             log_warn "No running container found. Start a container first."
@@ -142,15 +143,18 @@ run_structurizr() {
         if [[ "$show_logs" == true ]]; then
             if [[ -f "$container_id_file" ]]; then
                 container_id=$(cat "$container_id_file")
-                log_info "Showing logs for container: $container_id"
+                log_info "Showing logs for container: ${container_id::8}"
                 docker logs -f "$container_id"
             else
                 fail "No running Structurizr Lite container found. Start a container first."
             fi
         else
-            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr "${workspace_path:+--env=STRUCTURIZR_WORKSPACE_PATH=$workspace_path}" --env STRUCTURIZR_WORKSPACE_FILENAME="${workspace_file}" --publish "${port:-8080}":8080 --detach --name "${workspace_path//\//-}" docker.io/structurizr/lite:"${tag:-2025.11.08}")
+            if [[ -z "$workspace_path" ]]; then
+                fail "-w | --workspace <workspace_path> is required, i.e., -w c4/foo"
+            fi
+            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr "${workspace_path:+--env=STRUCTURIZR_WORKSPACE_PATH=$workspace_path}" --env STRUCTURIZR_WORKSPACE_FILENAME="${workspace_file}" --publish "${port:-8080}":8080 --detach  "${workspace_path:+--name=${workspace_path//\//-}}" docker.io/structurizr/lite:"${tag:-2025.11.08}")
             echo "$container_id" > "$container_id_file"
-            log_info "Structurizr Lite container started with ID: $container_id"
+            log_info "Structurizr Lite container started with ID: ${container_id::8}"
         fi
     else
         fail "Could not find Docker. Is it installed?"
