@@ -149,9 +149,9 @@ run_structurizr() {
                 fail "No running Structurizr Lite container found. Start a container first."
             fi
         else
-            if [[ -z "$workspace_path" ]]; then
-                fail "-w | --workspace <workspace_path> is required, i.e., -w c4/foo"
-            fi
+#            if [[ -z "$workspace_path" ]]; then
+#                fail "-w | --workspace <workspace_path> is required, i.e., -w c4/foo"
+#            fi
             container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr "${workspace_path:+--env=STRUCTURIZR_WORKSPACE_PATH=$workspace_path}" --env STRUCTURIZR_WORKSPACE_FILENAME="${workspace_file}" --publish "${port:-8080}":8080 --detach  "${workspace_path:+--name=${workspace_path//\//-}}" docker.io/structurizr/lite:"${tag:-2025.11.08}")
             echo "$container_id" > "$container_id_file"
             log_info "Structurizr Lite container started with ID: ${container_id::8}"

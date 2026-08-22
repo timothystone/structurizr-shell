@@ -29,6 +29,7 @@ if [[ "$curVer" ]]; then
   # replace in README
   sed -e "s/version=\"$curVer\"/version=\"$nextVer\"/" structurizr > structurizr.next 
   mv -f structurizr.next structurizr
+  chmod +x structurizr
 
 else
   log_info "Bump version to \\e[33;1m${nextVer}\\e[0m (release type: $relType): this is the first release (skip)..."
