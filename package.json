@@ -12,7 +12,7 @@
   },
   "name": "structurizr-shell",
   "description": "A launch script for running Structurizr from Docker.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "Timothy Stone <gitlab@petmystone.com>",
   "license": "MIT",
   "bugs": {
