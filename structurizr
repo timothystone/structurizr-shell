@@ -76,7 +76,7 @@ if [[ "$#" -lt 1 ]]; then
 fi
 
 run_structurizr() {
-    local version="1.0.1"
+    local version="1.0.2"
     local show_logs=false
     local stop_container=false
     local container_id_file="/tmp/structurizr_container_id"
