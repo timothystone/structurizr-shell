@@ -14,14 +14,30 @@ C4 diagrams are Spec Driven Development friendly.
 
 `structurizr`-shell, this tool, SHOULD be copied to your executable path to launch Structurizr, the web tooling, for rendering C4 DSL.
 
+## Quickstart
+
 ```shell
 cp structurizr to/location/on/executable/path # echo $PATH, pick a favorite
-cd directory/with/workspaces
-structurizr -w c4/foo # creates new workspace at c4/foo/workspace.dsl ready for editing
+cd project/clone/or/fork
+```
+
+`structurizr` will create a workspace to start editing.
+
+```shell
+cd docs # in the clone or fork
+structurizr
+```
+
+This will create a `.structurizr` metadata folder (see note below) and `workspace.dsl` file. Go to `localhost:8080` to view the diagram, and edit the `workspace.dsl` for live updates.
+
+To organize diagrams, consider `docs/c4`. Use the `-w | --workspace` command to load from a folder, or create a new workspace from scratch.
+
+```shell
+structurizr -w docs/c4 # creates new workspace at docs/c4/workspace.dsl ready for editing
 # OR
-structurizr -w c4/bar # open an existing workspace, c4/bar/workspace.dsl, for editing
+structurizr -w docs/c4/foo # open an existing workspace, docs/c4/foo/workspace.dsl, for editing
 # OR
-structurizr -w c4/bar -f baz # creates or opens a workspace, c4/bar/baz.dsl, for editing
+structurizr -w docs/c4/foo -f bar # creates or opens a workspace, c4/foo/bar.dsl, for editing
 ```
 
 Navigate to `localhost:8080`
@@ -48,7 +64,7 @@ ACD recommends upgrading to vNext. All the same support for diagramming, but wit
 Usage:
 	structurizr <-w | --workspace WORKSPACE_PATH> [-f | --file <workspace_file>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [--logs] [--stop] [-V] [-h | --help]
 	-w, --workspace <workspace_path>
-		REQUIRED. No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl
+		No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl
 	-f, --file <workspace_file>
 		Defaults to "workspace" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container.
 	-t, --tag <container-tag> default is "2025.11.08".

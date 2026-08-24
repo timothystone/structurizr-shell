@@ -49,7 +49,7 @@ help() {
     log_help Usage:
     log_help "\tstructurizr <-w | --workspace WORKSPACE_PATH> [-f | --file <workspace_file>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [--logs] [--stop] [-V] [-h | --help]"
     log_help "\t-w, --workspace <workspace_path>"
-    log_help "\t\tREQUIRED. No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl"
+    log_help "\t\No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl"
     log_help "\t-f, --file <workspace_file>"
     log_help "\t\tDefaults to \"workspace\" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container."
     log_help "\t-t, --tag <container-tag> default is \"2025.11.08\"."
@@ -149,10 +149,7 @@ run_structurizr() {
                 fail "No running Structurizr Lite container found. Start a container first."
             fi
         else
-            if [[ -z "$workspace_path" ]]; then
-                fail "-w | --workspace <workspace_path> is required, i.e., -w c4/foo"
-            fi
-            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr "${workspace_path:+--env=STRUCTURIZR_WORKSPACE_PATH=$workspace_path}" --env STRUCTURIZR_WORKSPACE_FILENAME="${workspace_file}" --publish "${port:-8080}":8080 --detach  "${workspace_path:+--name=${workspace_path//\//-}}" docker.io/structurizr/lite:"${tag:-2025.11.08}")
+            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr ${workspace_path:+--env=STRUCTURIZR_WORKSPACE_PATH=$workspace_path} --env STRUCTURIZR_WORKSPACE_FILENAME="${workspace_file}" --publish "${port:-8080}":8080 --detach  ${workspace_path:+--name=${workspace_path//\//-}} docker.io/structurizr/lite:"${tag:-2025.11.08}")
             echo "$container_id" > "$container_id_file"
             log_info "Structurizr Lite container started with ID: ${container_id::8}"
         fi
