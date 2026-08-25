@@ -1,1 +1,2 @@
 -D conventional-changelog-writer
+-D conventional-changelog-conventionalcommits
