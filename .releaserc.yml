@@ -1,8 +1,8 @@
 plugins:
   - - '@semantic-release/commit-analyzer'
-    - presets: conventionalcommits
+    - preset: conventionalcommits
   - - '@semantic-release/release-notes-generator'
-    - presets: conventionalcommits
+    - preset: conventionalcommits
   - '@semantic-release/gitlab'
   - - '@semantic-release/npm'
     - npmPublish: false

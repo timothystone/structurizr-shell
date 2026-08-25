@@ -33,11 +33,9 @@ This will create a `.structurizr` metadata folder (see note below) and `workspac
 To organize diagrams, consider `docs/c4`. Use the `-w | --workspace` command to load from a folder, or create a new workspace from scratch.
 
 ```shell
-structurizr -w docs/c4 # creates new workspace at docs/c4/workspace.dsl ready for editing
+structurizr
 # OR
-structurizr -w docs/c4/foo # open an existing workspace, docs/c4/foo/workspace.dsl, for editing
-# OR
-structurizr -w docs/c4/foo -f bar # creates or opens a workspace, c4/foo/bar.dsl, for editing
+structurizr -mw # --multi-workspace mode
 ```
 
 Navigate to `localhost:8080`
@@ -54,27 +52,33 @@ It is a set of metadata with a high-churn rate that will result in unnecessary `
 
 Structurizr recently refactored its stack in Structurizr vNext.
 
-`structurizr`-shell will soon support Structurizr vNext. 1.x.x of this project will get patches, but is pinned to the last release of Structurizr Lite, `docker.io/structurizr/lite:2025.11.08`. `latest` is a no-op release that will exit with a console message to update.
+`structurizr`-shell 2.0 supports Structurizr vNext. 1.x.x of this project will get patches, but is pinned to the last release of Structurizr Lite, `docker.io/structurizr/lite:2025.11.08`. `latest` is a no-op release that will exit with a console message to update.
 
 ACD recommends upgrading to vNext. All the same support for diagramming, but without support for documentation and ADRs in the web application.
+
+## Credit
+
+structurizr-shell is based on the work of Simon Brown, creator of the [C4model](c4model.com). structurizr-shell, this tool, launches the structurizr/structurizr:latest Docker container in `local` mode. See [docs.structurizr.com](docs.structurizr.com) for detailed tutorials and documentation on the tooling and DSL.
+
+The project logo is a derivative work of the C4 logo with a root shell (`#`) on a macOS window.
 
 ## Usage
 
 ```shell
 Usage:
-	structurizr <-w | --workspace WORKSPACE_PATH> [-f | --file <workspace_file>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [--logs] [--stop] [-V] [-h | --help]
-	-w, --workspace <workspace_path>
-		No default. Sets STRUCTURIZR_WORKSPACE_PATH environment for Docker Container, i.e., -w c4/foo creates a workspace.dsl at c4/foo/workspace.dsl
-	-f, --file <workspace_file>
-		Defaults to "workspace" (no extension). Sets STRUCTURIZR_WORKSPACE_FILENAME environment for Docker Container.
-	-t, --tag <container-tag> default is "2025.11.08".
+	structurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis] [-rf | --refresh_millis] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]
+	-mw, --multi-workspace default is false; to use multiple workspaces, use argument.
+	--no-edit default is unset; to make diagrams Read Only, use argument.
+	--no-themes default is false and loads default themes; to not load themes, use argument.
+	-sv | --save-millis default is 5000 ms; to autosave more or less frequently.
+	-rf | --refresh-millis default is 2000 ms; to refresh view more or less frequently
 	-d, --dir <path> is mounted to the container at /usr/local/structurizr.
 		This might be $(pwd) or a directory external to the project.
-		The [path] should have a workspace and .structurizr folder.
-		Provides a different file defining the workspace, i.e., ${workspace_file}.dsl
+		The <path> should have a workspace.dsl and .structurizr folder.
 	-p, --port <port> default is 8080. if in use, pick another available port.
-	--logs shows the logs for last started Structurizr Lite container. See /tmp/structurizr_container_id.
-	--stops the last started Structurizr Lite container. See /tmp/structurizr_container_id.
+	-n, --name <name> default is workspace. The friendly name for the running container.
+	--logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id.
+	--stops the last started Structurizr container. See /tmp/structurizr_container_id.
 	-V, --version show the current version.
 	-h, --help this message
 ```
