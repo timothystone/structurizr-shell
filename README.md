@@ -66,6 +66,7 @@ The project logo is a derivative work of the C4 logo with a root shell (`#`) on 
 
 ```shell
 Usage:
+Usage:
 	structurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis <millis>] [-rf | --refresh_millis <millis>] [-mx <size>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]
 	-mw, --multi-workspace default is false; to use multiple workspaces, use argument.
 	--no-edit default is unset; to make diagrams Read Only, use argument.
@@ -74,6 +75,7 @@ Usage:
 	-rf | --refresh-millis <millis> default is 2000 ms; to refresh view more or less frequently
 	-mx <size> default is 1MB; The size can be specified in bytes, KB, or MB, e.g., 1048576, 1024KB, 1MB.
 		Mind performance with increases.
+	-t | --tag <container-tag> default is "latest"
 	-d, --dir <path> is mounted to the container at /usr/local/structurizr.
 		This might be $(pwd) or a directory external to the project.
 		The <path> should have a workspace.dsl and .structurizr folder.

@@ -22,7 +22,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-set -ex
+set -e
 
 fail() {
     log_error "$*"
@@ -55,6 +55,7 @@ help() {
     log_help "\t-rf | --refresh-millis <millis> default is 2000 ms; to refresh view more or less frequently"
     log_help "\t-mx <size> default is 1MB; The size can be specified in bytes, KB, or MB, e.g., 1048576, 1024KB, 1MB."
     log_help "\t\tMind performance with increases."
+    log_help "\t-t | --tag <container-tag> default is \"latest\""
     log_help "\t-d, --dir <path> is mounted to the container at /usr/local/structurizr."
     log_help "\t\tThis might be \$(pwd) or a directory external to the project."
     log_help "\t\tThe <path> should have a workspace.dsl and .structurizr folder."
