@@ -1,3 +1,1 @@
--D conventional-changelog@latest
--D conventional-changelog-writer@latest
--D conventional-changelog-conventionalcommits@latest
+-D conventional-changelog-conventionalcommits@9
