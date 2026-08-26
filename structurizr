@@ -2,7 +2,7 @@
 
 # The MIT License (MIT)
 # 
-# Copyright (c) 2022 Timothy Stone, et al.
+# Copyright (c) 2022-2026 Timothy Stone, et al.
 # 
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -58,8 +58,8 @@ help() {
     log_help "\t\tThe <path> should have a workspace.dsl and .structurizr folder."
     log_help "\t-p, --port <port> default is 8080. if in use, pick another available port."
     log_help "\t-n, --name <name> default is workspace. The friendly name for the running container."
-    log_help "\t--logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id."
-    log_help "\t--stops the last started Structurizr container. See /tmp/structurizr_container_id."
+    log_help "\t-l |--logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id."
+    log_help "\t--stop the last started Structurizr container. See /tmp/structurizr_container_id."
     log_help "\t-V, --version show the current version."
     log_help "\t-h, --help this message"
 }
@@ -136,7 +136,7 @@ run_structurizr() {
             -l | --logs )
                 show_logs=true
                 ;;
-            -s | --stop )
+            --stop )
                 stop_container=true
                 ;;
         esac

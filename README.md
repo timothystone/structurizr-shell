@@ -78,7 +78,7 @@ Usage:
 	-p, --port <port> default is 8080. if in use, pick another available port.
 	-n, --name <name> default is workspace. The friendly name for the running container.
 	--logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id.
-	--stops the last started Structurizr container. See /tmp/structurizr_container_id.
+	--stop the last started Structurizr container. See /tmp/structurizr_container_id.
 	-V, --version show the current version.
 	-h, --help this message
 ```
