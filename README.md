@@ -66,18 +66,20 @@ The project logo is a derivative work of the C4 logo with a root shell (`#`) on 
 
 ```shell
 Usage:
-	structurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis] [-rf | --refresh_millis] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]
+	structurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis <millis>] [-rf | --refresh_millis <millis>] [-mx <size>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]
 	-mw, --multi-workspace default is false; to use multiple workspaces, use argument.
 	--no-edit default is unset; to make diagrams Read Only, use argument.
 	--no-themes default is false and loads default themes; to not load themes, use argument.
-	-sv | --save-millis default is 5000 ms; to autosave more or less frequently.
-	-rf | --refresh-millis default is 2000 ms; to refresh view more or less frequently
+	-sv | --save-millis <millis> default is 5000 ms; to autosave more or less frequently.
+	-rf | --refresh-millis <millis> default is 2000 ms; to refresh view more or less frequently
+	-mx <size> default is 1MB; The size can be specified in bytes, KB, or MB, e.g., 1048576, 1024KB, 1MB.
+		Mind performance with increases.
 	-d, --dir <path> is mounted to the container at /usr/local/structurizr.
 		This might be $(pwd) or a directory external to the project.
 		The <path> should have a workspace.dsl and .structurizr folder.
 	-p, --port <port> default is 8080. if in use, pick another available port.
 	-n, --name <name> default is workspace. The friendly name for the running container.
-	-l | --logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id.
+	-l |--logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id.
 	--stop the last started Structurizr container. See /tmp/structurizr_container_id.
 	-V, --version show the current version.
 	-h, --help this message

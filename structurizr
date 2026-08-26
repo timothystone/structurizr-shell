@@ -22,7 +22,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-set -e
+set -ex
 
 fail() {
     log_error "$*"
@@ -47,12 +47,14 @@ log_help() {
 
 help() {
     log_help Usage:
-    log_help "\tstructurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis] [-rf | --refresh_millis] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]"
+    log_help "\tstructurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis <millis>] [-rf | --refresh_millis <millis>] [-mx <size>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]"
     log_help "\t-mw, --multi-workspace default is false; to use multiple workspaces, use argument."
     log_help "\t--no-edit default is unset; to make diagrams Read Only, use argument."
     log_help "\t--no-themes default is false and loads default themes; to not load themes, use argument."
-    log_help "\t-sv | --save-millis default is 5000 ms; to autosave more or less frequently."
-    log_help "\t-rf | --refresh-millis default is 2000 ms; to refresh view more or less frequently"
+    log_help "\t-sv | --save-millis <millis> default is 5000 ms; to autosave more or less frequently."
+    log_help "\t-rf | --refresh-millis <millis> default is 2000 ms; to refresh view more or less frequently"
+    log_help "\t-mx <size> default is 1MB; The size can be specified in bytes, KB, or MB, e.g., 1048576, 1024KB, 1MB."
+    log_help "\t\tMind performance with increases."
     log_help "\t-d, --dir <path> is mounted to the container at /usr/local/structurizr."
     log_help "\t\tThis might be \$(pwd) or a directory external to the project."
     log_help "\t\tThe <path> should have a workspace.dsl and .structurizr folder."
@@ -85,6 +87,7 @@ run_structurizr() {
     local container_id_file="/tmp/structurizr_container_id"
     local save_millis=5000
     local refresh_millis=2000
+    local max_workspace_size
     local editable=true
     local themes=true
     local multi_workspace
@@ -129,6 +132,10 @@ run_structurizr() {
             -mw | --multi-workspace )
                 multi_workspace=true
                 ;;
+            -mx )
+                shift
+                max_workspace_size="$1"
+                ;;
             -n | --name )
                 shift
                 name="$1"
@@ -169,7 +176,7 @@ run_structurizr() {
                 fail "No running Structurizr container found. Start a container first."
             fi
         else
-            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr --env STRUCTURIZR_AUTOSAVEINTERVAL="${save_millis}" --env STRUCTURIZR_AUTOREFRESHINTERVAL="${refresh_millis}" --env STRUCTURIZR_EDITABLE="${editable}" ${themes:+--env STRUCTURIZR_THEMES=/usr/local/structurizr-themes} ${multi_workspace:+--env STRUCTURIZR_WORKSPACES=*} --publish "${port:-8080}":8080 --detach --name="${name:-workspace}" docker.io/structurizr/structurizr:"${tag:-latest}" local)
+            container_id=$(docker run --rm --volume "${path:-$(pwd)}":/usr/local/structurizr --env STRUCTURIZR_AUTOSAVEINTERVAL="${save_millis}" --env STRUCTURIZR_AUTOREFRESHINTERVAL="${refresh_millis}" --env STRUCTURIZR_EDITABLE="${editable}" ${themes:+--env STRUCTURIZR_THEMES=/usr/local/structurizr-themes} ${multi_workspace:+--env STRUCTURIZR_WORKSPACES=*} ${max_workspace_size:+--env STRUCTURIZR_WORKSPACE_MAXSIZE=${max_workspace_size}} --publish "${port:-8080}":8080 --detach --name="${name:-workspace}" docker.io/structurizr/structurizr:"${tag:-latest}" local)
             echo "$container_id" > "$container_id_file"
             log_info "Structurizr container started with ID: ${container_id::8}"
         fi
