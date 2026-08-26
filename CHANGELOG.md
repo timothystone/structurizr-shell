@@ -7,24 +7,10 @@
 ### ⚠ BREAKING CHANGES
 
 * **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, refactored Structurizr tooling for c4 models
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models
 
 ### Features
 
-* **docker:** support for Structurizr vNext, refactored Structurizr tooling for c4 models ([820c30a](https://gitlab.com/another15y/structurizr-shell/commit/820c30aa2e709d36c3272ed10cc74ab9c5f7771c))
 * **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([7c21954](https://gitlab.com/another15y/structurizr-shell/commit/7c21954dbabc35799c0dd4a8abca6666129b0382))
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([a20486a](https://gitlab.com/another15y/structurizr-shell/commit/a20486a1408c4f02321664c34c73fb136a72aaf3))
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([d1fdaa6](https://gitlab.com/another15y/structurizr-shell/commit/d1fdaa6121ba91dd5255bec11181b6c401a8d2fc))
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([d50571d](https://gitlab.com/another15y/structurizr-shell/commit/d50571d16db51b4b7403124c0126ad290e16e66c))
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([9089159](https://gitlab.com/another15y/structurizr-shell/commit/908915908e08e231af880d73de9f1b32c687bed7))
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([cc25742](https://gitlab.com/another15y/structurizr-shell/commit/cc25742d1c2601e1a9ffd6532d933aa38b4a7250))
-* **docker:** support for Structurizr vNext, the refactored Structurizr tooling for c4 models ([a60485d](https://gitlab.com/another15y/structurizr-shell/commit/a60485db91b577f84494818ff011b5efb4c76e1d))
 
 ## [1.0.5](https://gitlab.com/another15y/structurizr-shell/compare/1.0.4...1.0.5) (2026-08-24)
 
