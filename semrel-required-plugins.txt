@@ -1,4 +1,2 @@
--D @semantic-release/release-notes-generator@latest
--D @semantic-release/changelog@latest
--D conventional-changelog-writer@latest
--D conventional-changelog-conventionalcommits@latest
+-D conventional-changelog
+-D conventional-changelog-conventionalcommits
