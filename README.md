@@ -24,19 +24,11 @@ cd project/clone/or/fork
 `structurizr` will create a workspace to start editing.
 
 ```shell
-cd docs # in the clone or fork
+cd docs/c4 # in project/clone/or/fork
 structurizr
 ```
 
-This will create a `.structurizr` metadata folder (see note below) and `workspace.dsl` file. Go to `localhost:8080` to view the diagram, and edit the `workspace.dsl` for live updates.
-
-To organize diagrams, consider `docs/c4`. Use the `-w | --workspace` command to load from a folder, or create a new workspace from scratch.
-
-```shell
-structurizr
-# OR
-structurizr -mw # --multi-workspace mode
-```
+To organize diagrams, consider `docs/c4` as shown above. Running `structurizr` will create a `.structurizr` metadata folder (see note below) and `workspace.dsl` file.
 
 Navigate to `localhost:8080`
 
@@ -48,6 +40,12 @@ It is a set of metadata with a high-churn rate that will result in unnecessary `
 `echo '**/.structurizr' >> .gitignore` should do it.
 >>>
 
+```shell
+structurizr
+# OR
+structurizr -mw # --multi-workspace mode
+```
+
 ## Version note
 
 Structurizr recently refactored its stack in Structurizr vNext.
@@ -58,14 +56,13 @@ ACD recommends upgrading to vNext. All the same support for diagramming, but wit
 
 ## Credit
 
-structurizr-shell is based on the work of Simon Brown, creator of the [C4model](c4model.com). structurizr-shell, this tool, launches the structurizr/structurizr:latest Docker container in `local` mode. See [docs.structurizr.com](docs.structurizr.com) for detailed tutorials and documentation on the tooling and DSL.
+structurizr-shell is based on the work of Simon Brown, creator of the [C4model](c4model.com). structurizr-shell, this tool, launches the `structurizr/structurizr:latest` Docker container in `local` mode. See [docs.structurizr.com](docs.structurizr.com) for detailed tutorials and documentation on the tooling and DSL.
 
 The project logo is a derivative work of the C4 logo with a root shell (`#`) on a macOS window.
 
 ## Usage
 
 ```shell
-Usage:
 Usage:
 	structurizr [-mw | --multi-workspace] [--no-edit] [--no-themes] [-sv | --save_millis <millis>] [-rf | --refresh_millis <millis>] [-mx <size>] [-t | --tag <container-tag>] [-d | --dir <path>] [-p | --port <port>] [-n | --name] [--logs] [--stop] [-V] [-h | --help]
 	-mw, --multi-workspace default is false; to use multiple workspaces, use argument.
@@ -81,7 +78,7 @@ Usage:
 		The <path> should have a workspace.dsl and .structurizr folder.
 	-p, --port <port> default is 8080. if in use, pick another available port.
 	-n, --name <name> default is workspace. The friendly name for the running container.
-	-l |--logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id.
+	-l | --logs shows the logs for last started Structurizr container. See /tmp/structurizr_container_id.
 	--stop the last started Structurizr container. See /tmp/structurizr_container_id.
 	-V, --version show the current version.
 	-h, --help this message
